@@ -5,7 +5,7 @@
 #include <sdktools>
 #include <multicolors>
 
-#define PLUGIN_VERSION "1.3.2"
+#define PLUGIN_VERSION "1.3.3"
 
 enum StatType
 {
@@ -54,7 +54,7 @@ public void OnPluginStart()
     
     g_HasPullEvent = HookEventEx("tongue_pull_started", Event_Smoker);
     if (!g_HasPullEvent)
-    HookEvent("tongue_grab", Event_SmokerGrab);
+        HookEvent("tongue_grab", Event_SmokerGrab);
     HookEvent("jockey_ride", Event_Jockey);
     HookEvent("charger_carry_start", Event_ChargerHit);
     HookEventEx("charger_impact", Event_ChargerHit);
@@ -399,13 +399,13 @@ void PrintPendingRoundStats()
     g_bPrintPending = false;
     for (int slot = 0; slot < g_EndCount; slot++)
     {
-        CPrintToChatAll("{green}%s: {default}[{red}被扑 {olive}%d{default} ][{red}被拉 {olive}%d{default} ][{red}被骑 {olive}%d{default} ][{red}被撞 {olive}%d{default} ][{red}吃拳 {olive}%d{default} ][{red}吃饼 {olive}%d{default} ]",
-            g_EndNames[slot],
+        CPrintToChatAll("[{red}被扑 {olive}%d{default} ][{red}被拉 {olive}%d{default} ][{red}被骑 {olive}%d{default} ][{red}被撞 {olive}%d{default} ][{red}吃拳 {olive}%d{default} ][{red}吃饼 {olive}%d{default} ] {green}%s{default}",
             g_EndStats[slot][Stat_Hunter],
             g_EndStats[slot][Stat_Smoker],
             g_EndStats[slot][Stat_Jockey],
             g_EndStats[slot][Stat_Charger],
             g_EndStats[slot][Stat_TankPunch],
-            g_EndStats[slot][Stat_TankRock]);
+            g_EndStats[slot][Stat_TankRock],
+            g_EndNames[slot]);
     }
 }
